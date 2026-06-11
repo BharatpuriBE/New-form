@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LBPL Kaizen - Final Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "outline": "#727972",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e3e3df",
+                    "surface-bright": "#faf9f6",
+                    "inverse-surface": "#2f312f",
+                    "inverse-primary": "#adcfb4",
+                    "on-surface": "#1a1c1a",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#101f0b",
+                    "primary-container": "#2d4b37",
+                    "secondary-container": "#d2e6c5",
+                    "tertiary-fixed-dim": "#bfc9bf",
+                    "secondary-fixed": "#d5e8c8",
+                    "secondary-fixed-dim": "#b9ccad",
+                    "tertiary": "#283129",
+                    "surface-dim": "#dadad7",
+                    "inverse-on-surface": "#f1f1ed",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#2f4d39",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#99baa1",
+                    "on-tertiary-fixed-variant": "#404941",
+                    "on-secondary-container": "#56674e",
+                    "surface-container": "#eeeeea",
+                    "surface-tint": "#466550",
+                    "surface-container-high": "#e8e8e5",
+                    "background": "#faf9f6",
+                    "surface": "#faf9f6",
+                    "surface-container-low": "#f4f4f0",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#151e17",
+                    "on-primary-fixed": "#022110",
+                    "primary": "#163422",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#c8ebd0",
+                    "on-tertiary-container": "#abb5ab",
+                    "on-background": "#1a1c1a",
+                    "primary-fixed-dim": "#adcfb4",
+                    "outline-variant": "#c2c8c0",
+                    "surface-container-highest": "#e3e3df",
+                    "on-surface-variant": "#424843",
+                    "tertiary-container": "#3e473f",
+                    "on-secondary-fixed-variant": "#3b4b33",
+                    "tertiary-fixed": "#dbe5da",
+                    "secondary": "#52634a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "row-height-dense": "40px",
+                    "row-height-standard": "56px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["IBM Plex Sans"],
+                    "status-label": ["IBM Plex Sans"],
+                    "headline-lg": ["IBM Plex Sans"],
+                    "headline-md": ["IBM Plex Sans"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["IBM Plex Sans"],
+                    "body-md": ["IBM Plex Sans"],
+                    "body-lg": ["IBM Plex Sans"]
+            },
+            "fontSize": {
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "status-label": ["13px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-inner-shadow {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(22, 52, 34, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-surface dark:bg-surface-container-high border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile py-unit transition-colors duration-200">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-size: 28px;">factory</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">LBPL Kaizen</h1>
+</div>
+<div class="hidden md:flex items-center gap-gutter">
+<nav class="flex gap-6">
+<a class="font-label-caps text-label-caps text-primary dark:text-primary-fixed hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 rounded-lg transition-colors" href="#">Submit</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 rounded-lg transition-colors" href="#">History</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 rounded-lg transition-colors" href="#">Pending</a>
+</nav>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-size: 20px;">person</span>
+</div>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-8">
+<!-- Progress Stepper -->
+<div class="flex items-center justify-center mb-12">
+<div class="flex items-center w-full max-w-3xl">
+<div class="flex flex-col items-center flex-1">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Step 1</span>
+</div>
+<div class="h-[2px] bg-primary flex-1 mb-6"></div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Step 2</span>
+</div>
+<div class="h-[2px] bg-primary flex-1 mb-6"></div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Step 3</span>
+</div>
+<div class="h-[2px] bg-primary flex-1 mb-6"></div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-primary-fixed text-primary flex items-center justify-center mb-2 ring-4 ring-primary-fixed/50">
+<span class="font-bold">4</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary font-bold">Review</span>
+</div>
+</div>
+</div>
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column: Summary Bento -->
+<div class="md:col-span-8 space-y-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant p-8 rounded-xl">
+<h2 class="font-headline-md text-headline-md text-primary mb-8 border-b-2 border-primary inline-block pb-1">Final Review</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<!-- Identity & Dept -->
+<div class="space-y-6">
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Initiator Identity</label>
+<p class="font-body-lg text-body-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size: 20px;">badge</span>
+                                    Marcus Thorne (ID: 88429)
+                                </p>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Department</label>
+<p class="font-body-lg text-body-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size: 20px;">precision_manufacturing</span>
+                                    Logistics Operations
+                                </p>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Approving HOD</label>
+<p class="font-body-lg text-body-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size: 20px;">account_balance</span>
+                                    Director Elena Vance
+                                </p>
+</div>
+</div>
+<!-- Ref Image or Visualization -->
+<div class="relative group h-full min-h-[160px] rounded-xl overflow-hidden">
+<img alt="Factory Review" class="w-full h-full object-cover" data-alt="A clean, high-tech industrial logistics center with organized shelves and advanced machinery. The scene is captured in a bright, modern light-mode aesthetic with soft natural lighting coming from large warehouse windows. The color palette is dominated by neutral whites and grays with subtle forest green accents. The overall mood is one of extreme efficiency and industrial precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0qNQrISqpVFU7TfCN4jCRnRT5EmBTstNTBuBS0ak9euUudZixu6CgNcv4JFzeL79jfcogItZFKP8wd9NygkDTxdCGkbyi_cmGua5CUW-at-o9NBskvhOSXvln8E6-MC58Efb593HT7_Ik97-WLutywxL0Wb3Ib5gPSlNOftNhHboJDfXVXRKghVMdDnPvsByC4IayfkDikxT2Z7dY2AYjAhV8QcmeefFecGtk4DGuNLPyUi7Nk60qT36LYIBkOG5V_Y46_M9JJ1ZC"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors"></div>
+</div>
+</div>
+<!-- Problem/Solution/Benefits Stack -->
+<div class="mt-12 space-y-8">
+<div class="bg-surface-container-low p-6 rounded-lg border-l-4 border-error">
+<label class="font-label-caps text-label-caps text-error block mb-2">Observed Problem</label>
+<p class="font-body-md text-body-md text-on-surface">Significant downtime occurs during manual pallet scanning in Zone 4. Current handheld devices often lose connectivity, causing 15-minute average delays per shift.</p>
+</div>
+<div class="bg-secondary-container/30 p-6 rounded-lg border-l-4 border-primary">
+<label class="font-label-caps text-label-caps text-primary block mb-2">Proposed Kaizen Solution</label>
+<p class="font-body-md text-body-md text-on-surface">Install overhead automated RFID gateways at Zone 4 entry points. This integrates with the WMS to log pallets instantly without manual intervention or connectivity drops.</p>
+</div>
+<div class="bg-surface-container p-6 rounded-lg border-l-4 border-outline">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">Anticipated Benefits</label>
+<ul class="space-y-2">
+<li class="flex items-start gap-2 font-body-md text-body-md">
+<span class="material-symbols-outlined text-primary text-[18px] mt-1">check_circle</span>
+                                    Reduction of 75 human-hours per month in data entry.
+                                </li>
+<li class="flex items-start gap-2 font-body-md text-body-md">
+<span class="material-symbols-outlined text-primary text-[18px] mt-1">check_circle</span>
+                                    99.9% scanning accuracy vs current 94%.
+                                </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Submission Panel -->
+<div class="md:col-span-4 space-y-gutter">
+<div class="bg-white p-8 rounded-xl border border-tertiary shadow-sm h-full flex flex-col">
+<div class="flex-grow">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">outgoing_mail</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4 leading-tight">Ready for Submission</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                            Your Kaizen will be sent to <span class="font-bold text-on-surface">e.vance@lbpl-corp.com</span> for departmental approval. 
+                            You will receive a notification once the review is complete.
+                        </p>
+<div class="space-y-4 mb-12">
+<div class="flex justify-between items-center py-3 border-b border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Priority</span>
+<span class="bg-ochre-container text-ochre px-3 py-1 rounded-full text-[12px] font-bold bg-[#fff8e1] text-[#795548]">MEDIUM</span>
+</div>
+<div class="flex justify-between items-center py-3 border-b border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Cost Center</span>
+<span class="font-body-md text-body-md">LOG-1042</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-headline-md text-headline-md flex items-center justify-center gap-3 hover:bg-primary-container transition-colors shadow-md active:scale-[0.98]">
+                            Submit for Approval
+                            <span class="material-symbols-outlined">send</span>
+</button>
+<button class="w-full bg-transparent border border-outline text-on-surface-variant py-3 rounded-lg font-body-md hover:bg-surface-container-low transition-colors">
+                            Edit Details
+                        </button>
+</div>
+<div class="mt-8 pt-6 border-t border-dashed border-outline-variant text-center">
+<p class="font-label-caps text-label-caps text-outline-variant tracking-widest">REFERENCE ID</p>
+<p class="font-label-caps text-headline-md font-bold text-on-surface-variant">KZN-2024-008429</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface dark:bg-surface-container flex justify-around items-center px-4 pb-4 pt-2 shadow-md z-50 rounded-t-full border-t border-surface-container-low dark:border-surface-container-highest">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-fixed-dim text-on-secondary-container dark:text-on-secondary-fixed-variant rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add_task</span>
+<span class="font-label-caps text-label-caps">Submit</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 scale-95 active:scale-90 transition-transform hover:text-primary dark:hover:text-primary-fixed-dim">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 scale-95 active:scale-90 transition-transform hover:text-primary dark:hover:text-primary-fixed-dim">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-caps text-label-caps">Pending</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 scale-95 active:scale-90 transition-transform hover:text-primary dark:hover:text-primary-fixed-dim">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+<script>
+        // Form submission simulation
+        document.querySelector('button.bg-primary').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Kaizen Submitted Successfully! Redirecting to dashboard...');
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }, 1500);
+        });
+
+        // Hover animations for bento cards
+        const cards = document.querySelectorAll('.bg-surface-container-lowest');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.2s ease-out';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

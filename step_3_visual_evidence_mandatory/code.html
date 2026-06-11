@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LBPL Kaizen - Visual Evidence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "outline": "#727972",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e3e3df",
+                    "surface-bright": "#faf9f6",
+                    "inverse-surface": "#2f312f",
+                    "inverse-primary": "#adcfb4",
+                    "on-surface": "#1a1c1a",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#101f0b",
+                    "primary-container": "#2d4b37",
+                    "secondary-container": "#d2e6c5",
+                    "tertiary-fixed-dim": "#bfc9bf",
+                    "secondary-fixed": "#d5e8c8",
+                    "secondary-fixed-dim": "#b9ccad",
+                    "tertiary": "#283129",
+                    "surface-dim": "#dadad7",
+                    "inverse-on-surface": "#f1f1ed",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#2f4d39",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#99baa1",
+                    "on-tertiary-fixed-variant": "#404941",
+                    "on-secondary-container": "#56674e",
+                    "surface-container": "#eeeeea",
+                    "surface-tint": "#466550",
+                    "surface-container-high": "#e8e8e5",
+                    "background": "#faf9f6",
+                    "surface": "#faf9f6",
+                    "surface-container-low": "#f4f4f0",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#151e17",
+                    "on-primary-fixed": "#022110",
+                    "primary": "#163422",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#c8ebd0",
+                    "on-tertiary-container": "#abb5ab",
+                    "on-background": "#1a1c1a",
+                    "primary-fixed-dim": "#adcfb4",
+                    "outline-variant": "#c2c8c0",
+                    "surface-container-highest": "#e3e3df",
+                    "on-surface-variant": "#424843",
+                    "tertiary-container": "#3e473f",
+                    "on-secondary-fixed-variant": "#3b4b33",
+                    "tertiary-fixed": "#dbe5da",
+                    "secondary": "#52634a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "row-height-dense": "40px",
+                    "row-height-standard": "56px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["IBM Plex Sans"],
+                    "status-label": ["IBM Plex Sans"],
+                    "headline-lg": ["IBM Plex Sans"],
+                    "headline-md": ["IBM Plex Sans"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["IBM Plex Sans"],
+                    "body-md": ["IBM Plex Sans"],
+                    "body-lg": ["IBM Plex Sans"]
+            },
+            "fontSize": {
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "status-label": ["13px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .step-active { border-color: #163422; color: #163422; }
+        .step-inactive { border-color: #c2c8c0; color: #727972; }
+        
+        .upload-card:hover .upload-overlay { opacity: 1; }
+        .upload-overlay { opacity: 0; transition: opacity 0.2s ease-in-out; }
+
+        /* Custom scrollbar for data density */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c2c8c0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #727972; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="factory">factory</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LBPL Kaizen</h1>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<nav class="flex gap-4">
+<a class="font-label-caps text-label-caps text-primary px-3 py-1 bg-secondary-container rounded-full" href="#">Submit</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-low px-3 py-1 transition-colors" href="#">History</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-low px-3 py-1 transition-colors" href="#">Pending</a>
+</nav>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-[1200px] mx-auto w-full px-margin-mobile md:px-margin-desktop py-8 mb-24">
+<!-- Stepper Logic -->
+<div class="flex items-center justify-center mb-12 overflow-x-auto whitespace-nowrap py-2">
+<div class="flex items-center">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 flex items-center justify-center bg-primary text-white border-primary">
+<span class="material-symbols-outlined text-lg" data-icon="check">check</span>
+</div>
+<span class="font-label-caps text-label-caps mt-2 text-primary">Concept</span>
+</div>
+<div class="w-12 h-[2px] bg-primary mx-2"></div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 flex items-center justify-center bg-primary text-white border-primary">
+<span class="material-symbols-outlined text-lg" data-icon="check">check</span>
+</div>
+<span class="font-label-caps text-label-caps mt-2 text-primary">Details</span>
+</div>
+<div class="w-12 h-[2px] bg-primary mx-2"></div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 flex items-center justify-center bg-white text-primary border-primary">
+<span class="font-status-label text-status-label">3</span>
+</div>
+<span class="font-label-caps text-label-caps mt-2 text-primary">Evidence</span>
+</div>
+<div class="w-12 h-[2px] bg-outline-variant mx-2"></div>
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-full border-2 flex items-center justify-center bg-surface-container text-outline border-outline-variant">
+<span class="font-status-label text-status-label">4</span>
+</div>
+<span class="font-label-caps text-label-caps mt-2 text-on-surface-variant">Review</span>
+</div>
+</div>
+</div>
+<!-- Content Header -->
+<div class="mb-10">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Step 3: Visual Evidence</h2>
+<p class="text-on-surface-variant max-w-2xl font-body-md">Provide photographic documentation of the Kaizen initiative. Clear 'Before' and 'After' shots are critical for validation and quantifying operational improvements.</p>
+</div>
+<form class="space-y-12">
+<!-- Photographic Comparison Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Current State (Before) -->
+<div class="flex flex-col gap-4">
+<label class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="history">history</span>
+                        Current State (Before)
+                    </label>
+<div class="upload-card relative aspect-[4/3] rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex flex-col items-center justify-center cursor-pointer group hover:border-primary transition-all overflow-hidden">
+<img alt="Industrial warehouse storage" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale transition-all group-hover:grayscale-0 group-hover:opacity-40" data-alt="A detailed wide shot of a high-density industrial warehouse with slightly disorganized pallet racking. The scene uses a professional forest green and warm paper neutral color palette. Natural light filters through high windows, creating soft shadows across the concrete floor. The mood is realistic and depicts a high-utility corporate workspace requiring optimization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgBKftOyyaweRLhgOMk_cYhkHZwfQWHHhw9Dz19ZwuZ_p_9jQF1540y37jGUGw7r-WJJHyd9CX_bckl9VBnnFXS45n0mTaRuZ7Z6goxUYy1Da-iQyg03ep7q-Twil0vxCDWMkqyHdBtDxcQ-Qemh2WXLevXKGHvCztEohun8DW4ILgxw1ZUliDTbaZr84FlfEnItYlvZmcw5fPu1uW-l210cOxbiL6oVkmtCzA2Q0cCFgO9WtoeGmvACvUXZ01sd6OrxUrQTIEaTIR"/>
+<div class="relative z-10 flex flex-col items-center text-center px-6">
+<span class="material-symbols-outlined text-4xl text-outline mb-3 group-hover:text-primary" data-icon="add_a_photo">add_a_photo</span>
+<p class="font-body-md text-on-surface-variant">Click to upload photo</p>
+<p class="text-xs text-outline mt-1">PNG, JPG up to 10MB</p>
+</div>
+<div class="upload-overlay absolute inset-0 bg-primary/10 flex items-center justify-center">
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-label-caps" type="button">Change Image</button>
+</div>
+</div>
+<textarea class="w-full bg-white border border-tertiary/20 rounded-xl p-4 font-body-md focus:ring-1 focus:ring-primary focus:border-primary transition-all" placeholder="Describe the current observations, bottlenecks, or safety concerns identified..." rows="4"></textarea>
+</div>
+<!-- Proposed State (After) -->
+<div class="flex flex-col gap-4">
+<label class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="auto_awesome">auto_awesome</span>
+                        Proposed State (After)
+                    </label>
+<div class="upload-card relative aspect-[4/3] rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex flex-col items-center justify-center cursor-pointer group hover:border-primary transition-all overflow-hidden">
+<img alt="Optimized industrial logistics" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale transition-all group-hover:grayscale-0 group-hover:opacity-40" data-alt="A high-end photograph of a perfectly organized logistics center with modern moss-green floor markings and pristine white racking. The lighting is crisp and cool, highlighting the efficiency and cleanliness of the tactile industrial environment. The scene is bright and airy, reflecting a modern corporate aesthetic with high-density data organization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB1PwahNlbDcnRtwyC8HwzCcLLeme0aokh0lyYp7Ipd-cbY_67RSEwx5ZS8JuQGrb524lcBxOI0QdVI5-17iSwOIbdtdeimCIAbuB6ZNVabSZBo1_TiXcAwpqaAQahFHHeBTjQRYRkynkRcN_ox7yvTbK1ffWOtbzcEaRzTrrquRlPFweIpxRChXFCNi1fddeUpPhHZc0xW1ZP77FqLNN0CyEHpIoJZq0_P5C8TYMmUsyJNz212r6qHsGhCBeP-u6dwjKFq36QZ6pR"/>
+<div class="relative z-10 flex flex-col items-center text-center px-6">
+<span class="material-symbols-outlined text-4xl text-outline mb-3 group-hover:text-primary" data-icon="add_a_photo">add_a_photo</span>
+<p class="font-body-md text-on-surface-variant">Upload mockup or trial photo</p>
+<p class="text-xs text-outline mt-1">Recommended 4:3 Aspect Ratio</p>
+</div>
+<div class="upload-overlay absolute inset-0 bg-primary/10 flex items-center justify-center">
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-label-caps" type="button">Change Image</button>
+</div>
+</div>
+<textarea class="w-full bg-white border border-tertiary/20 rounded-xl p-4 font-body-md focus:ring-1 focus:ring-primary focus:border-primary transition-all" placeholder="Summarize trial results or expected outcomes from this change..." rows="4"></textarea>
+</div>
+</div>
+<!-- Benefits Categorization Section -->
+<div class="bg-white rounded-xl border border-tertiary/10 p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Benefits Categorization</h3>
+<p class="text-on-surface-variant text-sm">Select all impact areas that apply to this Kaizen</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input checked="" class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="speed">speed</span>
+<span class="font-label-caps text-label-caps">Productivity</span>
+</label>
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="security">security</span>
+<span class="font-label-caps text-label-caps">Safety</span>
+</label>
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input checked="" class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="monetization_on">monetization_on</span>
+<span class="font-label-caps text-label-caps">Cost Savings</span>
+</label>
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="verified">verified</span>
+<span class="font-label-caps text-label-caps">Quality</span>
+</label>
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="eco">eco</span>
+<span class="font-label-caps text-label-caps">Environment</span>
+</label>
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="groups">groups</span>
+<span class="font-label-caps text-label-caps">Ergonomics</span>
+</label>
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-caps text-label-caps">Space Util</span>
+</label>
+<label class="group relative flex flex-col items-center gap-4 p-6 rounded-xl border border-outline-variant hover:border-primary cursor-pointer transition-all bg-surface-container-lowest has-[:checked]:bg-secondary-container has-[:checked]:border-primary">
+<input class="absolute top-4 right-4 text-primary focus:ring-primary rounded" type="checkbox"/>
+<span class="material-symbols-outlined text-3xl text-outline group-hover:text-primary group-has-[:checked]:text-primary" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-caps text-label-caps">Other</span>
+</label>
+</div>
+</div>
+<!-- Page Navigation -->
+<div class="flex items-center justify-between pt-8 border-t border-outline-variant">
+<button class="group flex items-center gap-2 px-6 py-3 rounded-xl border border-primary text-primary font-label-caps text-label-caps hover:bg-surface-container-low transition-all" type="button">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+                    Previous
+                </button>
+<button class="group flex items-center gap-2 px-10 py-3 rounded-xl bg-primary text-white font-label-caps text-label-caps hover:shadow-lg hover:shadow-primary/20 transition-all" type="submit">
+                    Next: Final Review
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2 bg-surface shadow-md z-50 rounded-t-full">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="add_task">add_task</span>
+<span class="font-label-caps text-[10px]">Submit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-caps text-[10px]">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="rate_review">rate_review</span>
+<span class="font-label-caps text-[10px]">Pending</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for form inputs
+        document.querySelectorAll('textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('.material-symbols-outlined').style.color = '#163422';
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('.material-symbols-outlined').style.color = '';
+            });
+        });
+
+        // Simple mock for Next button action
+        document.querySelector('button[type="submit"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Navigating to Step 4: Final Review');
+            // Logic for route change or modal would go here
+        });
+    </script>
+</body></html>

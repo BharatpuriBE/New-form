@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-chip-pending { @apply bg-[#fef3c7] text-[#92400e]; }
+        .status-chip-approved { @apply bg-[#d1fae5] text-[#065f46]; }
+        
+        /* Smooth transition for conditional fields */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f4f4f0; }
+        ::-webkit-scrollbar-thumb { background: #c2c8c0; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "outline": "#727972",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e3e3df",
+                        "surface-bright": "#faf9f6",
+                        "inverse-surface": "#2f312f",
+                        "inverse-primary": "#adcfb4",
+                        "on-surface": "#1a1c1a",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#101f0b",
+                        "primary-container": "#2d4b37",
+                        "secondary-container": "#d2e6c5",
+                        "tertiary-fixed-dim": "#bfc9bf",
+                        "secondary-fixed": "#d5e8c8",
+                        "secondary-fixed-dim": "#b9ccad",
+                        "tertiary": "#283129",
+                        "surface-dim": "#dadad7",
+                        "inverse-on-surface": "#f1f1ed",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#2f4d39",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#99baa1",
+                        "on-tertiary-fixed-variant": "#404941",
+                        "on-secondary-container": "#56674e",
+                        "surface-container": "#eeeeea",
+                        "surface-tint": "#466550",
+                        "surface-container-high": "#e8e8e5",
+                        "background": "#faf9f6",
+                        "surface": "#faf9f6",
+                        "surface-container-low": "#f4f4f0",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#151e17",
+                        "on-primary-fixed": "#022110",
+                        "primary": "#163422",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#c8ebd0",
+                        "on-tertiary-container": "#abb5ab",
+                        "on-background": "#1a1c1a",
+                        "primary-fixed-dim": "#adcfb4",
+                        "outline-variant": "#c2c8c0",
+                        "surface-container-highest": "#e3e3df",
+                        "on-surface-variant": "#424843",
+                        "tertiary-container": "#3e473f",
+                        "on-secondary-fixed-variant": "#3b4b33",
+                        "tertiary-fixed": "#dbe5da",
+                        "secondary": "#52634a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "row-height-dense": "40px",
+                        "row-height-standard": "56px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["IBM Plex Sans"],
+                        "status-label": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-md": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-headline-md">factory</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LBPL Kaizen</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary-fixed overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsazJDgoaF5NN_ksnnabUl0xYOQTZoUljEjG8GnSu27aejCztWWllSMIBA_oOapWXv6qjohBuLijkmQtWuNUo1n9c4Geu7ICWonwhuIotxf1VknMpvpPHIXmbH4fpwuppq302umdJwALXos3WGv9joHuOwFp0W8uF0je54qVeoB6zKaw_TZky09Z2fkJnkbwUCPGbob9E1tgKTez04l7kC3Cq3rx1k9DcUoiEeWMN58b-qeHql4DhEmRrIWib6q2841PwPxCyRC155"/>
+</div>
+</div>
+</header>
+<main class="flex-grow container mx-auto max-w-[1200px] px-margin-mobile md:px-margin-desktop py-8">
+<!-- Progress Stepper -->
+<div class="mb-12">
+<div class="flex items-center justify-between max-w-2xl mx-auto relative">
+<!-- Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-surface-container-highest -z-10 -translate-y-1/2"></div>
+<div class="absolute top-1/2 left-0 w-1/2 h-[2px] bg-primary -z-10 -translate-y-1/2"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-2 bg-background px-4">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary">BASIC INFO</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-2 bg-background px-4">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center ring-4 ring-primary-fixed">
+<span class="material-symbols-outlined">edit_document</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary">DETAILS</span>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center gap-2 bg-background px-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined">image</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">EVIDENCE</span>
+</div>
+</div>
+</div>
+<!-- Form Section -->
+<div class="bg-surface-container-lowest border border-tertiary/10 rounded-xl p-8 shadow-sm max-w-4xl mx-auto">
+<div class="mb-8 border-b border-outline-variant pb-4">
+<h2 class="font-headline-lg text-headline-lg text-primary">Kaizen Details</h2>
+<p class="text-on-surface-variant mt-2 font-body-md">Specify the industrial context and the proposed improvement logic.</p>
+</div>
+<form class="space-y-8" id="kaizenForm">
+<!-- Grid for Selects -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Department -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block" for="department">DEPARTMENT *</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all cursor-pointer font-body-md text-on-surface" id="department" onchange="updateHOD()" required="">
+<option disabled="" selected="" value="">Select Department</option>
+<option>QSE</option>
+<option>SM</option>
+<option>IT</option>
+<option>SCM</option>
+<option>Technical</option>
+<option>BE</option>
+<option>Store</option>
+<option>Purchase</option>
+<option>Shipping & Logistics</option>
+<option>SGA</option>
+<option>CHRO</option>
+<option>Finance & Accounts</option>
+<option>Costing</option>
+<option>Accounts</option>
+<option>Indirect Taxation</option>
+<option>Finance</option>
+<option>HR U 1 2 & 3</option>
+<option>HR - C54 & SM</option>
+<option>HR U 4</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Approving HOD -->
+<div class="space-y-2 hidden fade-in" id="hod-container">
+<label class="font-label-caps text-label-caps text-on-surface-variant block" for="hod">APPROVING HOD *</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all cursor-pointer font-body-md text-on-surface" id="hod" required="">
+<option disabled="" selected="" value="">Select HOD</option>
+<option>Avtar Singh</option>
+<option>Arindam Mukherji</option>
+<option>Sandeep Sharma</option>
+<option>Rajesh Kumar</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">person</span>
+</div>
+</div>
+</div>
+<!-- Text Areas -->
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block" for="problem">PROBLEM STATEMENT *</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-md text-on-surface placeholder:text-on-surface-variant/40 shadow-inner" id="problem" placeholder="Describe the current inefficiency or industrial bottleneck..." required="" rows="4"></textarea>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block" for="solution">PROPOSED SOLUTION *</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all font-body-md text-on-surface placeholder:text-on-surface-variant/40 shadow-inner" id="solution" placeholder="Outline the technical or procedural changes planned..." required="" rows="4"></textarea>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-outline-variant">
+<button class="w-full md:w-auto px-8 py-3 rounded-full border border-primary text-primary font-label-caps text-label-caps hover:bg-surface-container-high transition-all flex items-center justify-center gap-2" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                        PREVIOUS
+                    </button>
+<button class="w-full md:w-auto px-10 py-3 rounded-full bg-primary text-white font-label-caps text-label-caps hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20" type="submit">
+                        NEXT: ADD EVIDENCE
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Info Card -->
+<div class="mt-12 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-secondary-container/30 p-4 rounded-xl border border-secondary-container flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">info</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-secondary">TIP</h4>
+<p class="text-[12px] leading-tight text-on-secondary-container mt-1">Be as specific as possible in the problem statement to ensure faster HOD approval.</p>
+</div>
+</div>
+<div class="bg-tertiary-fixed/30 p-4 rounded-xl border border-tertiary-fixed flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary">speed</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-tertiary">KPI</h4>
+<p class="text-[12px] leading-tight text-on-tertiary-fixed-variant mt-1">Kaizens focused on safety (QSE) are prioritized in the weekly review cycle.</p>
+</div>
+</div>
+<div class="bg-primary-fixed/30 p-4 rounded-xl border border-primary-fixed flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">lock</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary">SECURE</h4>
+<p class="text-[12px] leading-tight text-on-primary-fixed-variant mt-1">Your draft is automatically saved every 30 seconds for your convenience.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface dark:bg-surface-container flex justify-around items-center px-4 pb-4 pt-2 shadow-md z-50 rounded-t-full">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_task</span>
+<span class="font-label-caps text-label-caps">Submit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform" href="#">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-caps text-label-caps">Pending</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        function updateHOD() {
+            const hodContainer = document.getElementById('hod-container');
+            const department = document.getElementById('department').value;
+            
+            if (department) {
+                hodContainer.classList.remove('hidden');
+                // Potential logic to filter HODs based on department could go here
+            }
+        }
+
+        // Form submission handling
+        document.getElementById('kaizenForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // In a real app, this would route to Step 3: Evidence
+            alert('Progress saved. Moving to Step 3: Add Evidence.');
+        });
+    </script>
+</body></html>
